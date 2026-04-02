@@ -1,53 +1,38 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
-
 export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    background: '#000000',
+    surface: '#1C1C1E',
+    surfaceSecondary: '#2C2C2E',
+    surfaceTertiary: '#3A3A3C',
+    primary: '#0A84FF',
+    primaryHover: '#409CFF',
+    text: '#FFFFFF',
+    textSecondary: '#8E8E93',
+    textTertiary: '#636366',
+    border: '#38383A',
+    error: '#FF453A',
+    success: '#32D74B',
+    warning: '#FF9F0A',
+    card: '#1C1C1E',
+    inputBackground: '#1C1C1E',
   },
-};
+  light: {
+    background: '#FFFFFF',
+    surface: '#F2F2F7',
+    surfaceSecondary: '#E5E5EA',
+    surfaceTertiary: '#D1D1D6',
+    primary: '#007AFF',
+    primaryHover: '#0051D5',
+    text: '#000000',
+    textSecondary: '#6C6C70',
+    textTertiary: '#8E8E93',
+    border: '#C6C6C8',
+    error: '#FF3B30',
+    success: '#34C759',
+    warning: '#FF9500',
+    card: '#FFFFFF',
+    inputBackground: '#F2F2F7',
+  },
+} as const;
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+export type ThemeType = typeof Colors.dark;
